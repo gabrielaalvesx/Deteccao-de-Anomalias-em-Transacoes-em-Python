@@ -1,0 +1,49 @@
+﻿
+# ==========================================
+# ETAPA 4 - VISUALIZACAO DOS DADOS
+# ==========================================
+
+import matplotlib.pyplot as plt
+
+# Grafico 1 - Distribuicao dos valores
+plt.figure(figsize=(10, 6))
+
+plt.hist(df["valor"], bins=50)
+
+plt.title("Distribuicao dos Valores das Transacoes")
+plt.xlabel("Valor da transacao (R$)")
+plt.ylabel("Quantidade de transacoes")
+
+plt.savefig("distribuicao_valores.png")
+
+plt.show()
+
+# Grafico 2 - Transacoes normais e anomalas
+plt.figure(figsize=(10, 6))
+
+normais = df[df["fraude_simulada"] == 0]
+anomalias = df[df["fraude_simulada"] == 1]
+
+plt.scatter(
+    normais["id_transacao"],
+    normais["valor"],
+    label="Normais"
+)
+
+plt.scatter(
+    anomalias["id_transacao"],
+    anomalias["valor"],
+    label="Anomalias"
+)
+
+plt.title("Transacoes Normais versus Anomalias")
+plt.xlabel("ID da transacao")
+plt.ylabel("Valor da transacao (R$)")
+plt.legend()
+
+plt.savefig("transacoes_anomalias.png")
+
+plt.show()
+
+print("\nGraficos gerados com sucesso!")
+
